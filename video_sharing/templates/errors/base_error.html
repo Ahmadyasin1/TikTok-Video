@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ error_title }} - VideoShare</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .error-container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .error-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+        }
+        
+        .error-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .error-403 .error-icon { color: #ff6b6b; }
+        .error-404 .error-icon { color: #feca57; }
+        .error-500 .error-icon { color: #ff9ff3; }
+        .error-429 .error-icon { color: #54a0ff; }
+        .error-security .error-icon { color: #ff3838; }
+        
+        .error-code {
+            font-size: 6rem;
+            font-weight: 800;
+            color: #ddd;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+        
+        .error-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .error-message {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .user-message {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+        }
+        
+        .actions {
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 0 8px 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+            transform: translateY(-2px);
+        }
+        
+        .suggestions {
+            text-align: left;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .suggestions h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .suggestions ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .suggestions li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .suggestions a {
+            color: #007bff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+        
+        .suggestions a:hover {
+            color: #0056b3;
+        }
+        
+        .suggestions a::before {
+            content: '→';
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        
+        .support-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .support-info strong {
+            color: #856404;
+        }
+        
+        .error-id {
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .error-container {
+                padding: 2rem 1.5rem;
+                margin: 20px;
+            }
+            
+            .error-code {
+                font-size: 4rem;
+            }
+            
+            .error-title {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 8px 0;
+                width: 100%;
+            }
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 8px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container fade-in error-{{ error_code }}">
+        <div class="error-icon">
+            {% if error_code == 403 %}🚫{% elif error_code == 404 %}🔍{% elif error_code == 500 %}⚡{% elif error_code == 429 %}⏰{% else %}⚠️{% endif %}
+        </div>
+        
+        <div class="error-code">{{ error_code }}</div>
+        <h1 class="error-title">{{ error_title }}</h1>
+        <p class="error-message">{{ error_message }}</p>
+        
+        {% if user_message %}
+        <div class="user-message">
+            <strong>What can you do?</strong><br>
+            {{ user_message }}
+        </div>
+        {% endif %}
+        
+        <div class="actions">
+            {% if action_button_text and action_button_url %}
+            <a href="{{ action_button_url }}" class="btn btn-primary">{{ action_button_text }}</a>
+            {% endif %}
+            
+            {% if secondary_action_text and secondary_action_url %}
+            <a href="{{ secondary_action_url }}" class="btn btn-secondary">{{ secondary_action_text }}</a>
+            {% endif %}
+            
+            {% if not action_button_text %}
+            <a href="/" class="btn btn-primary">Go to Home</a>
+            <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
+            {% endif %}
+        </div>
+        
+        {% if suggestions %}
+        <div class="suggestions">
+            <h4>You might be looking for:</h4>
+            <ul>
+                {% for suggestion in suggestions %}
+                <li><a href="{{ suggestion.url }}">{{ suggestion.text }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        {% if support_email or error_id %}
+        <div class="support-info">
+            <strong>Need Help?</strong><br>
+            {% if support_email %}
+            Contact our support team at <a href="mailto:{{ support_email }}">{{ support_email }}</a>
+            {% endif %}
+            {% if error_id %}
+            <br>Error ID: <span class="error-id">{{ error_id }}</span>
+            {% endif %}
+            {% if retry_after %}
+            <br>Please try again after: <strong>{{ retry_after }}</strong>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    
+    <script>
+        // Auto-retry for rate limit errors
+        {% if error_code == 429 and retry_after %}
+        let retrySeconds = 60;
+        const retryBtn = document.querySelector('.btn-primary');
+        if (retryBtn) {
+            const originalText = retryBtn.textContent;
+            const countdown = setInterval(() => {
+                retryBtn.innerHTML = `Retry in ${retrySeconds}s <span class="loading"></span>`;
+                retrySeconds--;
+                
+                if (retrySeconds < 0) {
+                    clearInterval(countdown);
+                    retryBtn.textContent = originalText;
+                    retryBtn.style.pointerEvents = 'auto';
+                    retryBtn.style.opacity = '1';
+                }
+            }, 1000);
+            
+            retryBtn.style.pointerEvents = 'none';
+            retryBtn.style.opacity = '0.7';
+        }
+        {% endif %}
+        
+        // Analytics tracking for errors
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'error_page_view', {
+                'error_code': {{ error_code }},
+                'error_title': '{{ error_title }}',
+                'requested_path': '{{ requested_path|default:"unknown" }}'
+            });
+        }
+        
+        // Report error to monitoring service
+        if ({{ error_code }} >= 500) {
+            fetch('/api/error-report/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]')?.value || ''
+                },
+                body: JSON.stringify({
+                    error_code: {{ error_code }},
+                    error_title: '{{ error_title }}',
+                    requested_path: '{{ requested_path|default:"unknown" }}',
+                    user_agent: navigator.userAgent,
+                    timestamp: new Date().toISOString()
+                })
+            }).catch(() => {}); // Silently fail if reporting fails
+        }
+    </script>
+</body>
+</html>

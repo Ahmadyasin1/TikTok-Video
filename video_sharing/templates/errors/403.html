@@ -1,0 +1,93 @@
+{% extends 'errors/base_error.html' %}
+
+{% block extra_style %}
+<style>
+    .access-details {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 1rem;
+        margin: 1.5rem 0;
+        border-radius: 0 8px 8px 0;
+    }
+    
+    .permission-info {
+        background: #f8d7da;
+        border: 1px solid #f5c6cb;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1rem 0;
+        text-align: left;
+    }
+    
+    .permission-info h4 {
+        color: #721c24;
+        margin-bottom: 0.5rem;
+    }
+    
+    .permission-info p {
+        color: #721c24;
+        margin: 0;
+    }
+    
+    .user-status {
+        background: #d1ecf1;
+        border: 1px solid #bee5eb;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1rem 0;
+        text-align: left;
+    }
+    
+    .user-status h4 {
+        color: #0c5460;
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block extra_content %}
+<div class="access-details">
+    <strong>Access Information:</strong><br>
+    Requested: <code>{{ requested_path }}</code><br>
+    {% if user.is_authenticated %}
+    User: {{ user.username }} ({{ user.email }})
+    {% else %}
+    Status: Not logged in
+    {% endif %}
+</div>
+
+{% if not user.is_authenticated %}
+<div class="permission-info">
+    <h4>🔐 Login Required</h4>
+    <p>This page requires you to be logged in. Please sign in to your account or create a new one.</p>
+</div>
+{% elif 'admin' in requested_path and not user.is_staff %}
+<div class="permission-info">
+    <h4>👨‍💼 Administrator Access Only</h4>
+    <p>This area is restricted to administrators. If you believe you should have access, please contact your system administrator.</p>
+</div>
+{% else %}
+<div class="permission-info">
+    <h4>🚫 Insufficient Permissions</h4>
+    <p>Your account doesn't have the required permissions to access this resource.</p>
+</div>
+{% endif %}
+
+{% if user.is_authenticated %}
+<div class="user-status">
+    <h4>Your Account Status</h4>
+    <p>
+        <strong>Username:</strong> {{ user.username }}<br>
+        <strong>Account Type:</strong> 
+        {% if user.is_staff %}
+        Administrator
+        {% elif user.is_superuser %}
+        Super Administrator
+        {% else %}
+        Regular User
+        {% endif %}<br>
+        <strong>Account Active:</strong> {% if user.is_active %}Yes{% else %}No{% endif %}
+    </p>
+</div>
+{% endif %}
+{% endblock %}

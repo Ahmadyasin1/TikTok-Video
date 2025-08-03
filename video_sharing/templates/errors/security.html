@@ -1,0 +1,119 @@
+{% extends 'errors/base_error.html' %}
+
+{% block extra_content %}
+<div class="security-alert" style="background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; text-align: left;">
+    <h4 style="color: #721c24; margin-bottom: 1rem;">🛡️ Security Protection Active</h4>
+    <p style="color: #721c24; margin: 0;">
+        Our security systems have detected potentially malicious activity in your request. 
+        This protection helps keep VideoShare safe for all users.
+    </p>
+</div>
+
+<div class="blocked-patterns" style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; text-align: left;">
+    <h4 style="color: #856404; margin-bottom: 1rem;">🔍 What Triggered This?</h4>
+    <ul style="color: #856404; margin: 0; padding-left: 1.5rem;">
+        <li style="margin-bottom: 0.5rem;">Suspicious URL patterns</li>
+        <li style="margin-bottom: 0.5rem;">Potential injection attempts</li>
+        <li style="margin-bottom: 0.5rem;">Automated scanning tools</li>
+        <li style="margin-bottom: 0.5rem;">Known malicious signatures</li>
+    </ul>
+</div>
+
+<div class="legitimate-access" style="background: #e7f3ff; border: 1px solid #b8daff; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; text-align: left;">
+    <h4 style="color: #004085; margin-bottom: 1rem;">✅ If You're a Legitimate User</h4>
+    <ul style="color: #004085; margin: 0; padding-left: 1.5rem;">
+        <li style="margin-bottom: 0.5rem;">Make sure you're using official VideoShare URLs</li>
+        <li style="margin-bottom: 0.5rem;">Avoid special characters in URLs</li>
+        <li style="margin-bottom: 0.5rem;">Use our website navigation instead of direct links</li>
+        <li style="margin-bottom: 0.5rem;">Contact support if this error persists</li>
+    </ul>
+</div>
+
+<div class="security-contact" style="background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; text-align: center;">
+    <h4 style="color: #0c5460; margin-bottom: 1rem;">🚨 Report Security Issues</h4>
+    <p style="color: #0c5460; margin-bottom: 1rem;">
+        If you believe this is a false positive or you've found a security vulnerability, 
+        please contact our security team immediately.
+    </p>
+    <a href="mailto:security@videoshare.com?subject=Security%20Alert%20-%20False%20Positive" 
+       style="display: inline-block; padding: 12px 24px; background: #dc3545; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
+        📧 Contact Security Team
+    </a>
+</div>
+
+<div class="incident-details" style="background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; text-align: left;">
+    <h4 style="color: #495057; margin-bottom: 1rem;">📋 Incident Details</h4>
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr style="border-bottom: 1px solid #dee2e6;">
+            <td style="padding: 8px 0; font-weight: bold; color: #495057;">Timestamp:</td>
+            <td style="padding: 8px 0; color: #6c757d; font-family: 'Courier New', monospace;">{{ "now"|date:"Y-m-d H:i:s T" }}</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #dee2e6;">
+            <td style="padding: 8px 0; font-weight: bold; color: #495057;">Request Path:</td>
+            <td style="padding: 8px 0; color: #6c757d; font-family: 'Courier New', monospace;">{{ requested_path|default:"/" }}</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #dee2e6;">
+            <td style="padding: 8px 0; font-weight: bold; color: #495057;">User Agent:</td>
+            <td style="padding: 8px 0; color: #6c757d; font-family: 'Courier New', monospace; word-break: break-all;">
+                <span id="userAgent"></span>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 8px 0; font-weight: bold; color: #495057;">Incident ID:</td>
+            <td style="padding: 8px 0; color: #6c757d; font-family: 'Courier New', monospace;">SEC-{{ error_id|default:"N/A" }}</td>
+        </tr>
+    </table>
+</div>
+
+<script>
+// Fill in user agent
+document.getElementById('userAgent').textContent = navigator.userAgent;
+
+// Log security incident
+const securityIncident = {
+    timestamp: new Date().toISOString(),
+    path: '{{ requested_path|default:"/" }}',
+    userAgent: navigator.userAgent,
+    incidentId: 'SEC-{{ error_id|default:"N/A" }}',
+    type: 'security_block'
+};
+
+// Send security report (non-blocking)
+fetch('/api/security-incident/', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(securityIncident)
+}).catch(() => {
+    // Silently fail if reporting fails
+});
+
+// Track security events for analytics
+if (typeof gtag !== 'undefined') {
+    gtag('event', 'security_block', {
+        'incident_id': securityIncident.incidentId,
+        'blocked_path': securityIncident.path,
+        'custom_parameters': {
+            'security_rule': 'malicious_pattern_detected'
+        }
+    });
+}
+
+// Disable back button to prevent retry loops
+history.pushState(null, null, location.href);
+window.onpopstate = function () {
+    history.go(1);
+};
+
+// Show warning if user tries to refresh
+let refreshWarningShown = false;
+window.addEventListener('beforeunload', function(e) {
+    if (!refreshWarningShown) {
+        refreshWarningShown = true;
+        e.preventDefault();
+        e.returnValue = 'Refreshing this page may trigger additional security alerts. Are you sure?';
+    }
+});
+</script>
+{% endblock %}

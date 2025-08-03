@@ -1,0 +1,72 @@
+{% extends 'errors/base_error.html' %}
+
+{% block extra_content %}
+<div class="search-section" style="margin-top: 2rem; text-align: left;">
+    <h4 style="color: #2c3e50; margin-bottom: 1rem;">🔍 Search Our Content</h4>
+    <form method="GET" action="/search/" style="margin-bottom: 1.5rem;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <input type="text" 
+                   name="q" 
+                   placeholder="Search for videos..." 
+                   style="flex: 1; min-width: 250px; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;"
+                   value="{{ request.GET.q|default:'' }}">
+            <button type="submit" 
+                    style="padding: 12px 24px; background: #007bff; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                Search
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="quick-links" style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; text-align: left;">
+    <h4 style="color: #2c3e50; margin-bottom: 1rem;">🎯 Popular Sections</h4>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+        <a href="/" style="color: #007bff; text-decoration: none; display: flex; align-items: center; padding: 8px 0;">
+            <span style="margin-right: 8px;">🏠</span> Home Page
+        </a>
+        <a href="/browse/?sort=popular" style="color: #007bff; text-decoration: none; display: flex; align-items: center; padding: 8px 0;">
+            <span style="margin-right: 8px;">🔥</span> Popular Videos
+        </a>
+        <a href="/browse/?sort=latest" style="color: #007bff; text-decoration: none; display: flex; align-items: center; padding: 8px 0;">
+            <span style="margin-right: 8px;">🆕</span> Latest Videos
+        </a>
+        <a href="/categories/" style="color: #007bff; text-decoration: none; display: flex; align-items: center; padding: 8px 0;">
+            <span style="margin-right: 8px;">📂</span> Categories
+        </a>
+        <a href="/upload/" style="color: #007bff; text-decoration: none; display: flex; align-items: center; padding: 8px 0;">
+            <span style="margin-right: 8px;">📤</span> Upload Video
+        </a>
+        <a href="/about/" style="color: #007bff; text-decoration: none; display: flex; align-items: center; padding: 8px 0;">
+            <span style="margin-right: 8px;">ℹ️</span> About Us
+        </a>
+    </div>
+</div>
+
+<div class="help-section" style="background: #e7f3ff; border: 1px solid #b8daff; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; text-align: left;">
+    <h4 style="color: #004085; margin-bottom: 1rem;">💡 Common Reasons for 404 Errors</h4>
+    <ul style="color: #004085; margin: 0; padding-left: 1.5rem;">
+        <li style="margin-bottom: 0.5rem;">The video or page may have been deleted</li>
+        <li style="margin-bottom: 0.5rem;">The URL might contain a typo</li>
+        <li style="margin-bottom: 0.5rem;">The content may have been moved to a new location</li>
+        <li style="margin-bottom: 0.5rem;">You might not have permission to view private content</li>
+    </ul>
+</div>
+
+<script>
+// Auto-focus on search input
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.querySelector('input[name="q"]');
+    if (searchInput) {
+        searchInput.focus();
+    }
+});
+
+// Track 404 errors for analytics
+if (typeof gtag !== 'undefined') {
+    gtag('event', '404_page_view', {
+        'page_location': window.location.href,
+        'page_title': document.title
+    });
+}
+</script>
+{% endblock %}

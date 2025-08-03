@@ -1,0 +1,127 @@
+{% extends 'errors/base_error.html' %}
+
+{% block extra_content %}
+<div class="rate-limit-info" style="background: #e7f3ff; border: 1px solid #b8daff; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; text-align: left;">
+    <h4 style="color: #004085; margin-bottom: 1rem;">⏰ Rate Limiting Active</h4>
+    <p style="color: #004085; margin: 0;">
+        To ensure fair usage and protect our servers, we limit the number of requests per user. 
+        You've temporarily exceeded this limit, but service will resume automatically.
+    </p>
+</div>
+
+<div class="countdown-timer" style="text-align: center; margin: 2rem 0;">
+    <div style="background: #f8f9fa; border: 2px solid #dee2e6; border-radius: 12px; padding: 2rem; display: inline-block;">
+        <h3 style="margin: 0 0 1rem 0; color: #495057;">Service Resumes In:</h3>
+        <div id="countdown" style="font-size: 2rem; font-weight: bold; color: #007bff; font-family: 'Courier New', monospace;">
+            <span id="minutes">01</span>:<span id="seconds">00</span>
+        </div>
+    </div>
+</div>
+
+<div class="tips-section" style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; text-align: left;">
+    <h4 style="color: #856404; margin-bottom: 1rem;">💡 Tips to Avoid Rate Limits</h4>
+    <ul style="color: #856404; margin: 0; padding-left: 1.5rem;">
+        <li style="margin-bottom: 0.5rem;">Avoid rapid clicking or page refreshing</li>
+        <li style="margin-bottom: 0.5rem;">Use bookmarks instead of typing URLs repeatedly</li>
+        <li style="margin-bottom: 0.5rem;">Allow pages to fully load before navigating</li>
+        <li style="margin-bottom: 0.5rem;">Consider using our mobile app for better performance</li>
+    </ul>
+</div>
+
+<div class="auto-refresh" style="text-align: center; margin-top: 2rem;">
+    <label style="display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;">
+        <input type="checkbox" id="autoRefresh" checked style="margin: 0;">
+        <span>🔄 Automatically retry when timer expires</span>
+    </label>
+</div>
+
+<script>
+let timeLeft = {{ retry_after|default:60 }};
+let autoRefreshEnabled = true;
+
+function updateCountdown() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    
+    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+    
+    if (timeLeft <= 0) {
+        if (autoRefreshEnabled) {
+            window.location.reload();
+        } else {
+            document.getElementById('countdown').innerHTML = '<span style="color: #28a745;">Ready to retry!</span>';
+            // Enable retry button
+            const retryBtn = document.querySelector('.btn-primary');
+            if (retryBtn) {
+                retryBtn.textContent = '🔄 Retry Now';
+                retryBtn.style.pointerEvents = 'auto';
+                retryBtn.style.opacity = '1';
+                retryBtn.onclick = () => window.location.reload();
+            }
+        }
+        return;
+    }
+    
+    timeLeft--;
+    setTimeout(updateCountdown, 1000);
+}
+
+// Start countdown
+updateCountdown();
+
+// Handle auto-refresh toggle
+document.getElementById('autoRefresh').addEventListener('change', function() {
+    autoRefreshEnabled = this.checked;
+});
+
+// Check server status periodically
+function checkServerStatus() {
+    fetch('/api/health/', {
+        method: 'HEAD',
+        cache: 'no-cache'
+    })
+    .then(response => {
+        if (response.ok && timeLeft > 30) {
+            // Server is responding, offer early retry
+            const earlyRetry = document.createElement('div');
+            earlyRetry.innerHTML = `
+                <div style="background: #d4edda; border: 1px solid #c3e6cb; border-radius: 8px; padding: 1rem; margin: 1rem 0; text-align: center;">
+                    <span style="color: #155724;">✅ Server is responding! You can try again now.</span>
+                    <button onclick="window.location.reload()" 
+                            style="margin-left: 10px; padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                        Retry Now
+                    </button>
+                </div>
+            `;
+            
+            const container = document.querySelector('.error-container');
+            const countdown = document.querySelector('.countdown-timer');
+            container.insertBefore(earlyRetry, countdown.nextSibling);
+        }
+    })
+    .catch(() => {
+        // Server still not responding, continue waiting
+    });
+}
+
+// Check server status after 30 seconds
+setTimeout(checkServerStatus, 30000);
+
+// Track rate limit events
+if (typeof gtag !== 'undefined') {
+    gtag('event', 'rate_limit_hit', {
+        'retry_after': {{ retry_after|default:60 }},
+        'page_location': window.location.href
+    });
+}
+
+// Prevent multiple rapid requests during countdown
+window.addEventListener('beforeunload', function(e) {
+    if (timeLeft > 0) {
+        e.preventDefault();
+        e.returnValue = 'Please wait for the rate limit to expire before navigating away.';
+    }
+});
+</script>
+{% endblock %}

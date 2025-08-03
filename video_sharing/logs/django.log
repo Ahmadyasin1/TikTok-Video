@@ -1,0 +1,178 @@
+WARNING 2025-08-03 11:33:50,244 log 14616 10352 Not Found: /favicon.ico
+WARNING 2025-08-03 11:33:50,246 basehttp 14616 10352 "GET /favicon.ico HTTP/1.1" 404 4745
+WARNING 2025-08-03 11:34:46,149 log 3144 5700 Not Found: /users/database
+WARNING 2025-08-03 11:34:46,150 basehttp 3144 5700 "GET /users/database HTTP/1.1" 404 6299
+ERROR 2025-08-03 11:40:13,475 api_views 3144 21612 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 11:40:13,477 log 3144 21612 Internal Server Error: /api/videos/
+ERROR 2025-08-03 11:40:13,478 basehttp 3144 21612 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 11:40:14,163 api_views 3144 21612 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 11:40:14,165 log 3144 21612 Internal Server Error: /api/videos/
+ERROR 2025-08-03 11:40:14,165 basehttp 3144 21612 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 11:59:56,505 api_views 3144 10568 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 11:59:56,507 log 3144 10568 Internal Server Error: /api/videos/
+ERROR 2025-08-03 11:59:56,507 basehttp 3144 10568 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 11:59:56,639 api_views 3144 10568 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 11:59:56,640 log 3144 10568 Internal Server Error: /api/videos/
+ERROR 2025-08-03 11:59:56,641 basehttp 3144 10568 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:00:04,661 api_views 3144 10568 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:00:04,665 log 3144 10568 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:00:04,667 basehttp 3144 10568 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:00:04,680 api_views 3144 10568 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:00:04,687 log 3144 10568 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:00:04,688 basehttp 3144 10568 "GET /api/videos/ HTTP/1.1" 500 53
+WARNING 2025-08-03 12:00:09,601 log 3144 10568 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 12:00:09,613 basehttp 3144 10568 "POST /api/auth/ HTTP/1.1" 403 2569
+ERROR 2025-08-03 12:17:06,956 api_views 9968 15744 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:17:06,958 log 9968 15744 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:17:06,959 basehttp 9968 15744 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:17:07,014 api_views 9968 15744 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:17:07,017 log 9968 15744 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:17:07,024 basehttp 9968 15744 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:17:08,879 api_views 9968 15744 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:17:08,880 log 9968 15744 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:17:08,881 basehttp 9968 15744 "GET /api/videos/ HTTP/1.1" 500 53
+WARNING 2025-08-03 12:17:26,627 log 9968 18832 Not Found: /favicon.ico
+WARNING 2025-08-03 12:17:26,631 basehttp 9968 18832 "GET /favicon.ico HTTP/1.1" 404 5332
+ERROR 2025-08-03 12:29:45,000 api_views 9968 20112 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:29:45,001 log 9968 20112 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:29:45,003 basehttp 9968 20112 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:29:45,451 api_views 9968 20112 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:29:45,455 log 9968 20112 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:29:45,457 basehttp 9968 20112 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:29:45,713 api_views 9968 20112 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:29:45,714 log 9968 20112 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:29:45,715 basehttp 9968 20112 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:29:45,914 api_views 9968 20112 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:29:45,915 log 9968 20112 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:29:45,916 basehttp 9968 20112 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:29:46,082 api_views 9968 20112 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:29:46,083 log 9968 20112 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:29:46,084 basehttp 9968 20112 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:29:58,234 api_views 9968 20112 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:29:58,237 log 9968 20112 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:29:58,238 basehttp 9968 20112 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:29:58,254 api_views 9968 20112 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:29:58,258 log 9968 20112 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:29:58,259 basehttp 9968 20112 "GET /api/videos/ HTTP/1.1" 500 53
+WARNING 2025-08-03 12:30:40,030 log 9968 20112 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 12:30:40,046 basehttp 9968 20112 "POST /api/auth/ HTTP/1.1" 403 2569
+ERROR 2025-08-03 12:39:13,472 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:39:13,473 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:39:13,474 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:39:13,481 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:39:13,482 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:39:13,483 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:43:02,515 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:43:02,516 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:43:02,517 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:43:03,048 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:43:03,049 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:43:03,050 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:43:03,203 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:43:03,207 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:43:03,208 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:43:03,532 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:43:03,534 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:43:03,535 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:43:03,650 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:43:03,651 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:43:03,652 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:43:04,124 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:43:04,127 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:43:04,128 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:43:10,084 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:43:10,086 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:43:10,087 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:43:10,192 api_views 9968 22044 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:43:10,211 log 9968 22044 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:43:10,212 basehttp 9968 22044 "GET /api/videos/ HTTP/1.1" 500 53
+WARNING 2025-08-03 12:43:20,632 log 9968 22044 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 12:43:20,643 basehttp 9968 22044 "POST /api/auth/ HTTP/1.1" 403 2569
+WARNING 2025-08-03 12:43:48,842 log 9968 21776 Not Found: /favicon.ico
+WARNING 2025-08-03 12:43:48,859 basehttp 9968 21776 "GET /favicon.ico HTTP/1.1" 404 5332
+ERROR 2025-08-03 12:57:51,767 api_views 9968 4252 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:57:51,770 log 9968 4252 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:57:51,772 basehttp 9968 4252 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:57:51,799 api_views 9968 4252 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:57:51,802 log 9968 4252 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:57:51,803 basehttp 9968 4252 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:57:53,512 api_views 9968 4252 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:57:53,515 log 9968 4252 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:57:53,516 basehttp 9968 4252 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 12:57:54,210 api_views 9968 4252 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 12:57:54,211 log 9968 4252 Internal Server Error: /api/videos/
+ERROR 2025-08-03 12:57:54,213 basehttp 9968 4252 "GET /api/videos/ HTTP/1.1" 500 53
+WARNING 2025-08-03 13:04:14,663 log 13872 10260 Not Found: /users/subscriptions/d
+WARNING 2025-08-03 13:04:14,666 basehttp 13872 10260 "GET /users/subscriptions/d HTTP/1.1" 404 7100
+WARNING 2025-08-03 13:21:45,499 log 12976 1812 Not Found: /accounts/login/
+WARNING 2025-08-03 13:21:45,500 basehttp 12976 1812 "GET /accounts/login/?next=/users/admin/database/ HTTP/1.1" 404 5372
+ERROR 2025-08-03 13:36:35,541 api_views 12184 8236 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:36:35,544 log 12184 8236 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:36:35,551 basehttp 12184 8236 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 13:36:35,572 api_views 12184 8236 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:36:35,575 log 12184 8236 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:36:35,585 basehttp 12184 8236 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 13:36:48,310 api_views 19468 2728 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:36:48,324 log 19468 2728 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:36:48,333 basehttp 19468 2728 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 13:36:48,372 api_views 19468 2728 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:36:48,398 log 19468 2728 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:36:48,401 basehttp 19468 2728 "GET /api/videos/ HTTP/1.1" 500 53
+WARNING 2025-08-03 13:36:53,871 log 19468 2728 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 13:36:54,043 log 19468 2728 Forbidden: /api/auth/
+WARNING 2025-08-03 13:36:54,049 basehttp 19468 2728 "POST /api/auth/ HTTP/1.1" 403 7809
+WARNING 2025-08-03 13:37:07,666 log 4944 6812 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 13:37:07,741 log 4944 6812 Forbidden: /api/auth/
+WARNING 2025-08-03 13:37:07,760 basehttp 4944 6812 "POST /api/auth/ HTTP/1.1" 403 7809
+WARNING 2025-08-03 13:37:08,414 log 4944 6812 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 13:37:08,425 log 4944 6812 Forbidden: /api/auth/
+WARNING 2025-08-03 13:37:08,430 basehttp 4944 6812 "POST /api/auth/ HTTP/1.1" 403 7809
+WARNING 2025-08-03 13:37:09,005 log 4944 6812 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 13:37:09,016 log 4944 6812 Forbidden: /api/auth/
+WARNING 2025-08-03 13:37:09,018 basehttp 4944 6812 "POST /api/auth/ HTTP/1.1" 403 7809
+WARNING 2025-08-03 13:37:09,202 log 4944 6812 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 13:37:09,205 log 4944 6812 Forbidden: /api/auth/
+WARNING 2025-08-03 13:37:09,205 basehttp 4944 6812 "POST /api/auth/ HTTP/1.1" 403 7809
+ERROR 2025-08-03 13:40:33,679 api_views 1252 3928 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:40:33,682 log 1252 3928 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:40:33,684 basehttp 1252 3928 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 13:40:34,455 api_views 1252 3928 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:40:34,458 log 1252 3928 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:40:34,460 basehttp 1252 3928 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 13:40:42,136 api_views 1252 3928 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:40:42,137 log 1252 3928 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:40:42,138 basehttp 1252 3928 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 13:40:42,306 api_views 1252 3928 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:40:42,311 log 1252 3928 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:40:42,313 basehttp 1252 3928 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 13:41:19,568 api_views 7584 7032 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:41:19,571 log 7584 7032 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:41:19,573 basehttp 7584 7032 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 13:43:20,988 api_views 11404 6980 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:43:21,026 log 11404 6980 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:43:21,046 basehttp 11404 6980 "GET /api/videos/ HTTP/1.1" 500 53
+ERROR 2025-08-03 13:43:21,812 api_views 11404 6980 Error in VideosAPIView.get: 'Video' object has no attribute 'average_rating'
+ERROR 2025-08-03 13:43:21,813 log 11404 6980 Internal Server Error: /api/videos/
+ERROR 2025-08-03 13:43:21,814 basehttp 11404 6980 "GET /api/videos/ HTTP/1.1" 500 53
+WARNING 2025-08-03 13:44:53,032 log 16792 1368 Not Found: /f
+WARNING 2025-08-03 13:44:53,033 basehttp 16792 1368 "GET /f HTTP/1.1" 404 8310
+WARNING 2025-08-03 13:45:09,503 log 16792 1368 Not Found: /users/admin
+WARNING 2025-08-03 13:45:09,513 basehttp 16792 1368 "GET /users/admin HTTP/1.1" 404 8330
+WARNING 2025-08-03 13:45:16,152 log 16792 1368 Not Found: /ad
+WARNING 2025-08-03 13:45:16,153 basehttp 16792 1368 "GET /ad HTTP/1.1" 404 8312
+WARNING 2025-08-03 14:07:45,032 log 10432 12892 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 14:07:45,085 log 10432 12892 Forbidden: /api/auth/
+WARNING 2025-08-03 14:07:45,105 basehttp 10432 12892 "POST /api/auth/ HTTP/1.1" 403 7809
+WARNING 2025-08-03 14:08:00,188 log 10432 4376 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 14:08:00,224 log 10432 4376 Forbidden: /api/auth/
+WARNING 2025-08-03 14:08:00,236 basehttp 10432 4376 "POST /api/auth/ HTTP/1.1" 403 7809
+WARNING 2025-08-03 14:11:37,752 log 8464 10712 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 14:11:38,025 log 8464 10712 Forbidden: /api/auth/
+WARNING 2025-08-03 14:11:38,141 basehttp 8464 10712 "POST /api/auth/ HTTP/1.1" 403 7809
+WARNING 2025-08-03 14:11:39,335 log 8464 6356 Forbidden (Origin checking failed - http://localhost:5173 does not match any trusted origins.): /api/auth/
+WARNING 2025-08-03 14:11:39,375 log 8464 6356 Forbidden: /api/auth/
+WARNING 2025-08-03 14:11:39,409 basehttp 8464 6356 "POST /api/auth/ HTTP/1.1" 403 7809
+WARNING 2025-08-03 14:53:51,213 log 5780 17396 Not Found: /favicon.ico
+WARNING 2025-08-03 14:53:51,219 basehttp 5780 17396 "GET /favicon.ico HTTP/1.1" 404 8330
+WARNING 2025-08-03 14:54:39,880 log 5780 9428 Not Found: /dfdf
+WARNING 2025-08-03 14:54:39,882 basehttp 5780 9428 "GET /dfdf HTTP/1.1" 404 8316
